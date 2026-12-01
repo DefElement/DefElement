@@ -456,9 +456,12 @@ if __name__ == "__main__":
                         input_code, output_code = codename[2:-1].split(" -> ")
                         if e.filename in verification and output_code in verification[e.filename]:
                             v = verification[e.filename][output_code]
-                    elif e.has_implementation_examples(codename):
-                        if e.filename in verification and codename in verification[e.filename]:
-                            v = verification[e.filename][codename]
+                    elif (
+                        e.has_implementation_examples(codename)
+                        and e.filename in verification
+                        and codename in verification[e.filename]
+                    ):
+                        v = verification[e.filename][codename]
                     if v is not None:
                         if len(v["fail"]) == 0:
                             if len(v["not implemented"]) == 0:
