@@ -5,7 +5,7 @@ requires = ["flit_core >=3.8.0,<4"]
 [project]
 name = "defelement"
 description = "an encyclopedia of finite element definitions"
-version = "2026.07"
+version = "2026.10"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 license = "MIT"
@@ -19,7 +19,7 @@ dependencies = [
     "numpy==2.5",
     "sympy==1.14.0",
     "PyGithub==2.10",
-    "pytz==2026.3",
+    "pytz==2026.5",
     "pyyaml==6.0.3",
     "website-build-tools==0.1.14"
 ]
