@@ -107,7 +107,7 @@ python3 -m flake8 defelement build.py test
 Before you can run the tests or do a test build, you'll need to install DefElement's requirements:
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m pip install .
 ```
 
 The DefElement tests can be run using:

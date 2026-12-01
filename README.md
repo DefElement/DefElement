@@ -10,7 +10,7 @@ The examples included in DefElement are generated using [Symfem](https://github.
 Before building the website, you must install the required Python dependencies:
 
 ```bash
-pip3 install -r requirements.txt
+python3 -m pip install .
 ```
 
 The html files for the website can be built by running:
