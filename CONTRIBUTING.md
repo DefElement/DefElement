@@ -176,3 +176,6 @@ behaviour can be reported to Matthew (defelement@mscroggs.co.uk).
 ## AI-assisted development
 If a large language model (LLM) or other AI tool is used, this must be declared in the text of the pull request. Any AI-generated content must be thoroughly
 checked by the person opening the pull request before it is opened.
+
+Issues labelled "good first issue" in the issue tracker are intended to be solved by human developers as an onboarding exercise. Please to not open fully LLM PRs
+solving these issues.
