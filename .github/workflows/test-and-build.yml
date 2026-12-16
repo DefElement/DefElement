@@ -2,11 +2,17 @@ name: Test and build
 
 on:
   push:
+    branches: [ main ]
   pull_request:
-    branches:
-      - main
+    branches: [ main ]
   schedule:
     - cron: "0 7 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: test-and-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   style-checks:
@@ -14,10 +20,12 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - run: |
           python3 -m pip install .[style]
@@ -39,38 +47,43 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Clone Symfem
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ./symfem
           repository: mscroggs/symfem
           ref: main
+          persist-credentials: false
       - name: Install Symfem
         run: |
             cd symfem
             python3 -m pip install .[optional]
 
       - name: Clone verification
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ./verification
           repository: DefElement/DefElement
           ref: verification
+          persist-credentials: false
         continue-on-error: true
 
       - run: mkdir -p ~/.local/share/fonts
         name: Make font folder
       - name: Clone Varela Round
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ./varela-r
           repository: avrahamcornfeld/Varela-Round-Hebrew
           ref: master
+          persist-credentials: false
       - run: cp varela-r/fonts/VarelaRound-Regular.otf ~/.local/share/fonts/
         name: Install Varela Round
       - name: Download and install Computer Modern
@@ -83,40 +96,46 @@ jobs:
         name: Install defelement
       - run: python3 build.py _test_html --no-cache --verification-json verification/verification.json --test auto --processes 4 --include-simplefem
         name: Build website HTML
+    permissions:
+      contents: read
 
   build-website:
     name: Build and deploy website
     needs:
       - test-build-website
       - run-tests
-    uses: ./.github/workflows/build.yml
+    uses: $/.github/workflows/build.yml
     permissions:
-      pages: write
-      id-token: write
+      contents: read
+      pages: write # Allow updating of website
+      id-token: write # Needed by pages
 
   verification:
     name: Test verification
     runs-on: ubuntu-22.04
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Load Symfem cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /home/runner/.cache/symfem
           key: symfem-cache
 
       - name: Clone Symfem
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ./symfem
           repository: mscroggs/symfem
           ref: main
+          persist-credentials: false
       - name: Install Symfem
         run: |
             cd symfem
@@ -125,9 +144,15 @@ jobs:
       - run: python3 -m pip install .
         name: Install defelement
 
+      - name: Install Julia
+        uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
+        with:
+          # juliacall only supports Julia < 1.12 for now
+          version: "1.11"
+
       - name: Install implementations
         run: |
-          python3 -m pip install setuptools
+          python3 -m pip install setuptools juliacall
           python3 install_implementations.py --install-type verification
 
       - run: python3 verify.py --fail-on-missing-libraries --impl simplefem --assert-passing --print-reasons
@@ -142,33 +167,44 @@ jobs:
         name: Run verification test on 4 processes
       - name: Check that two verifications runs give the same results
         run: python3 .github/scripts/compare_json.py verification-serial.json verification-4.json
+    permissions:
+      contents: read
 
   run-tests:
     name: Run tests
     runs-on: ubuntu-22.04
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - run: python3 -m pip install pytest-xdist
         name: Install dependencies
 
       - name: Load Symfem cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /home/runner/.cache/symfem
           key: symfem-cache
 
+      - name: Load OEIS cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.oeis-cache
+          key: oeis-cache
+
       - name: Clone Symfem
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ./symfem
           repository: mscroggs/symfem
           ref: main
+          persist-credentials: false
       - name: Install Symfem
         run: |
             cd symfem
@@ -186,3 +222,11 @@ jobs:
 
       - run: python3 -m pytest -n4 test
         name: Run tests with pytest
+
+      - name: Save OEIS cache
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.oeis-cache
+          key: oeis-cache-${{ github.run_id }}-${{ github.run_attempt }}
+    permissions:
+      contents: read

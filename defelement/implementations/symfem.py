@@ -88,7 +88,7 @@ class SymfemImplementation(Implementation):
         return out
 
     @classmethod
-    def example_import(cls, language: str) -> str:
+    def example_import(cls, language: str, dependencies: list[str] | None = None) -> str:
         """Get imports to include at start of example."""
         return "import symfem"
 
@@ -146,3 +146,4 @@ class SymfemImplementation(Implementation):
     url = "https://github.com/mscroggs/symfem"
     verification = True
     languages = ("python",)
+    description = "Symfem is a symbolic finite element definition library."

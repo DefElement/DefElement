@@ -34,7 +34,7 @@ class BasixImplementation(Implementation):
         return out
 
     @classmethod
-    def example_import(cls, language: str) -> str:
+    def example_import(cls, language: str, dependencies: list[str] | None = None) -> str:
         """Get imports to include at start of example."""
         return "import basix"
 
@@ -120,3 +120,4 @@ class BasixImplementation(Implementation):
     url = "https://github.com/FEniCS/basix"
     verification = True
     languages = ("python",)
+    description = "Basix is the finite element definition and tabulation library used by FEniCSx."

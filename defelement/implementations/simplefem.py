@@ -32,7 +32,7 @@ class SimplefemImplementation(Implementation):
 
     # <example>
     @classmethod
-    def example_import(cls, language: str) -> str:
+    def example_import(cls, language: str, dependencies: list[str] | None = None) -> str:
         """Get imports to include at start of example."""
         return "import simplefem"
 
@@ -54,7 +54,7 @@ class SimplefemImplementation(Implementation):
 
     # <install>
     @classmethod
-    def install(cls, language: str) -> str | None:
+    def install(cls, language: str, dependencies: list[str] | None = None) -> str | None:
         """Get the command(s) to install this implementation."""
         if language == "python":
             return "pip3 install git+https://github.com/DefElement/simplefem"
@@ -139,6 +139,7 @@ class SimplefemImplementation(Implementation):
     name = "simplefem"
     url = "https://github.com/DefElement/simplefem"
     languages = ("python",)
+    description = "simplefem is a simple Python finite library that is used as an example in the DefElement documantation."
     # </variables>
     # <verificationvariable>
     verification = True
