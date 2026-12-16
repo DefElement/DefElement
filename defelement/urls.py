@@ -5,6 +5,8 @@ from pathlib import Path
 
 import yaml
 
+from defelement import settings
+
 
 def get_urls(library: str) -> dict[str, tuple[str, ...]]:
     """Get DefElement URLs for a library's implementation names.
