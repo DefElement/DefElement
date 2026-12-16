@@ -25,7 +25,7 @@ get_urls("fiat")["RaviartThomas"]
 Identifiers are the names recorded by DefElement, such as FIAT class names;
 Firedrake/UFL aliases must first be resolved by their owning library. Multiple
 URLs are retained when an identifier implements different elements, such as
-`FIAT.Lagrange` for Lagrange and P1-iso-P2. No URL is a default match. Unrecorded
+`FIAT.Lagrange` for Lagrange and P1-iso-P2. Unrecorded
 identifiers are absent; libraries with no recorded implementations raise `KeyError`.
 
 The same function supports every library recorded in `elements/*.def` and reads
