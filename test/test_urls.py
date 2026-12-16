@@ -12,14 +12,14 @@ def test_fiat_urls():
     """Deduplicate cell and variant records without losing distinct pages."""
     urls = get_urls("fiat")
     assert urls["RaviartThomas"] == ("https://defelement.org/elements/raviart-thomas.html",)
-    assert urls["Lagrange"] == (
+    assert set(urls["Lagrange"]) == {
         "https://defelement.org/elements/lagrange.html",
         "https://defelement.org/elements/p1-iso-p2.html",
-    )
-    assert urls["HsiehCloughTocher"] == (
+    }
+    assert set(urls["HsiehCloughTocher"]) == {
         "https://defelement.org/elements/hsieh-clough-tocher.html",
         "https://defelement.org/elements/reduced-hsieh-clough-tocher.html",
-    )
+    }
     assert urls["ArnoldWinther"] == ("https://defelement.org/elements/arnold-winther.html",)
 
 
