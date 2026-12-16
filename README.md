@@ -21,8 +21,7 @@ get_urls("fiat")["RaviartThomas"]
 # ("https://defelement.org/elements/raviart-thomas.html",)
 ```
 
-`get_urls(library)` maps implementation identifiers to sorted, unique URL tuples.
-Identifiers are the names recorded by DefElement, such as FIAT class names;
+`get_urls(library)` returns a map from implementation identifiers (eg FIAT class names) to tuples of URLs.
 Firedrake/UFL aliases must first be resolved by their owning library. Multiple
 URLs are retained when an identifier implements different elements, such as
 `FIAT.Lagrange` for Lagrange and P1-iso-P2. Unrecorded
