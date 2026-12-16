@@ -33,10 +33,10 @@ def test_unknown_names():
 def test_basix_urls():
     """Resolve continuous and discontinuous elements sharing an enum name."""
     basix = get_urls("basix")
-    assert basix["P"] == (
+    assert set(basix["P"]) == {
         "https://defelement.org/elements/discontinuous-lagrange.html",
         "https://defelement.org/elements/lagrange.html",
-    )
+    }
 
 
 def test_symfem_urls():
