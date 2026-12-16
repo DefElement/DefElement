@@ -54,6 +54,7 @@ def get_urls(library: str) -> dict[str, tuple[str, ...]]:
                 if reference == "display":
                     continue
                 if "=" in name:
+                    # Remove additional options from identifier
                     name = " ".join(name.split("=", 1)[0].split(" ")[:-1])
                 urls.setdefault(name, set()).add(url)
 
