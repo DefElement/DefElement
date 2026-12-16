@@ -48,7 +48,7 @@ def test_symfem_urls():
 
 def test_all_definitions():
     """Expose every documented implementation using its canonical page URL."""
-    expected: dict[str, set[str]] = {}
+    expected = {}
     element_path = Path(__file__).resolve().parent.parent / "elements"
     for path in element_path.glob("*.def"):
         data = yaml.safe_load(path.read_text())

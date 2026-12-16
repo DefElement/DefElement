@@ -41,7 +41,7 @@ def get_urls(library: str) -> dict[str, tuple[str, ...]]:
         implementations = data.get("implementations", {})
         if library not in implementations:
             continue
-        url = f"{settings.url}/elements/{path.name[:-4]}.html"
+        url = f"{settings.settings.url}/elements/{path.name[:-4]}.html"
         for variant in data.get("variants", {None: {}}):
             implementation = implementations[library]
             if variant is not None:
