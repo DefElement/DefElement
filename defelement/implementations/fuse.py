@@ -69,7 +69,9 @@ class FUSEImplementation(Implementation):
         e = triple.to_fiat()
         pullback = triple.pullback()
         if pullback not in ["identity", "covariant Piola", "contravariant Piola"]:
-            raise NotImplementedError(f"FUSE verification with {pullback} pullback is not implemented")
+            raise NotImplementedError(
+                f"FUSE verification with {pullback} pullback is not implemented"
+            )
 
         # FUSE default cells differ from DefElement's reference cells so map DefElement's
         # reference cell affinely onto the FUSE cell, sending DefElement vertex i to FUSE vertex i.
@@ -77,7 +79,9 @@ class FUSEImplementation(Implementation):
         r = symfem.create_reference(reference)
         fuse_verts = np.array(cell.get_vertices(), dtype=float64)
         def_verts = np.array([[float(c) for c in v] for v in r.vertices])
-        jacobian = (fuse_verts[1:] - fuse_verts[0]).T @ np.linalg.inv((def_verts[1:] - def_verts[0]).T)
+        jacobian = (fuse_verts[1:] - fuse_verts[0]).T @ np.linalg.inv(
+            (def_verts[1:] - def_verts[0]).T
+        )
 
         # Reorder the entity DOFs into DefElement's sub-entity numbering by matching
         # each sub-entity's set of vertices.
@@ -117,4 +121,6 @@ class FUSEImplementation(Implementation):
     url = "https://github.com/firedrakeproject/fuse"
     verification = True
     languages = ("python",)
-    description = "FUSE is a finite element definition library compatible with the Firedrake ecosystem."
+    description = (
+        "FUSE is a finite element definition library compatible with the Firedrake ecosystem."
+    )
